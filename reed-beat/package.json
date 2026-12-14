@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/bamboo-weave-ui-reed-beat",
+  "version": "1.0.0",
+  "description": "Set compaction; the slotted reed makes contact first, then the neighboring weft rows pack more closely.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/bamboo-weave-ui.git",
+    "directory": "reed-beat"
+  },
+  "homepage": "https://brajesh31-dev.github.io/bamboo-weave-ui/reed-beat/",
+  "exports": {
+    ".": "./reed-beat.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "reed-beat.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
