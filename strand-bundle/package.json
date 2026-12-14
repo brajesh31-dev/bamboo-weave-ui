@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/bamboo-weave-ui-strand-bundle",
+  "version": "1.0.0",
+  "description": "Select up to three working strands. Each adds a distinct colored path and anchors to its neighboring link.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/bamboo-weave-ui.git",
+    "directory": "strand-bundle"
+  },
+  "homepage": "https://brajesh31-dev.github.io/bamboo-weave-ui/strand-bundle/",
+  "exports": {
+    ".": "./strand-bundle.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "strand-bundle.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
