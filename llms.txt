@@ -1,0 +1,14 @@
+# Bamboo Weave UI
+
+Eight browser-native instruments in an imagined weaving workshop: warp tension, shuttle passes, braid geometry and lacquered frames.
+
+- [Warp Tension](warp-tension/README.md): Move the frame jaws and watch spaced bamboo strips lift and tighten after their anchors move.
+- [Shuttle Pass](shuttle-pass/README.md): Send a polished shuttle through each lane; a new reed line remains after the carrier returns to rest.
+- [Reed Beat](reed-beat/README.md): Set compaction; the slotted reed makes contact first, then the neighboring weft rows pack more closely.
+- [Braid Routing](braid-routing/README.md): Choose one of three actual over-under patterns and inspect which strand takes the upper route.
+- [Frame Lock](frame-lock/README.md): Seat a lacquered wedge. The jaw starts open, meets the wedge, rebounds, then remains mechanically seated.
+- [Strand Bundle](strand-bundle/README.md): Select up to three working strands. Each adds a distinct colored path and anchors to its neighboring link.
+- [Edge Turn](edge-turn/README.md): Rotate an asymmetrically bound weaving specimen by quarter turns, revealing the orientation of its finishing edge.
+- [Lacquer Cure](lacquer-cure/README.md): Move a modeled surface from wet to set; sheen shrinks and the plaited ridges stay visible.
+- [API](docs/API.md)
+- [Documentation](docs/README.md)
