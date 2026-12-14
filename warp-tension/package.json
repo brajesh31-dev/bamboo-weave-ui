@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/bamboo-weave-ui-warp-tension",
+  "version": "1.0.0",
+  "description": "Move the frame jaws and watch spaced bamboo strips lift and tighten after their anchors move.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/bamboo-weave-ui.git",
+    "directory": "warp-tension"
+  },
+  "homepage": "https://brajesh31-dev.github.io/bamboo-weave-ui/warp-tension/",
+  "exports": {
+    ".": "./warp-tension.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "warp-tension.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
