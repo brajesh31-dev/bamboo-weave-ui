@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/bamboo-weave-ui-frame-lock",
+  "version": "1.0.0",
+  "description": "Seat a lacquered wedge. The jaw starts open, meets the wedge, rebounds, then remains mechanically seated.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/bamboo-weave-ui.git",
+    "directory": "frame-lock"
+  },
+  "homepage": "https://brajesh31-dev.github.io/bamboo-weave-ui/frame-lock/",
+  "exports": {
+    ".": "./frame-lock.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "frame-lock.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
