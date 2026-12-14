@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/bamboo-weave-ui-shuttle-pass",
+  "version": "1.0.0",
+  "description": "Send a polished shuttle through each lane; a new reed line remains after the carrier returns to rest.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/bamboo-weave-ui.git",
+    "directory": "shuttle-pass"
+  },
+  "homepage": "https://brajesh31-dev.github.io/bamboo-weave-ui/shuttle-pass/",
+  "exports": {
+    ".": "./shuttle-pass.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "shuttle-pass.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
