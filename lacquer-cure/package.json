@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/bamboo-weave-ui-lacquer-cure",
+  "version": "1.0.0",
+  "description": "Move a modeled surface from wet to set; sheen shrinks and the plaited ridges stay visible.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/bamboo-weave-ui.git",
+    "directory": "lacquer-cure"
+  },
+  "homepage": "https://brajesh31-dev.github.io/bamboo-weave-ui/lacquer-cure/",
+  "exports": {
+    ".": "./lacquer-cure.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lacquer-cure.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
