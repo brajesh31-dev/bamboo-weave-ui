@@ -1,0 +1,123 @@
+name: Release verified Bamboo Weave UI
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact verified main SHA
+        required: true
+        type: string
+      security_reviewed:
+        description: Confirm open Dependabot alerts and review queues were checked
+        required: true
+        type: boolean
+        default: false
+permissions:
+  actions: read
+  contents: write
+  issues: read
+  pull-requests: read
+  packages: write
+concurrency:
+  group: bamboo-weave-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && inputs.security_reviewed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.14.0
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+          package-manager-cache: false
+      - name: Verify exact source, Pages, checks and queues
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$EXPECTED_SHA" == "$(git rev-parse HEAD)" && "$EXPECTED_SHA" == "$GITHUB_SHA" ]]
+          [[ "$EXPECTED_SHA" == "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')" ]]
+          version="$(node -p 'require("./package.json").version')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -z "$(git tag --list "v$version")"
+          for queue in issues pulls; do
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/$queue?state=open&per_page=100" | jq -e 'flatten|length==0'
+          done
+          for workflow in verify.yml pages.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$EXPECTED_SHA&branch=main&event=push&per_page=10" |
+              jq -e --arg sha "$EXPECTED_SHA" '[.workflow_runs[] | select(.head_sha == $sha)][0].conclusion == "success"'
+          done
+          curl --fail --silent --show-error --retry 3 --location "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/version.json?sha=$EXPECTED_SHA" |
+            jq -e --arg sha "$EXPECTED_SHA" --arg version "$version" '.sha == $sha and .version == $version'
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Build, test and assemble candidate artifacts
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm test
+          npm run test:packages
+          npm run build
+          out=$(mktemp -d)
+          for dir in . ./warp-tension ./shuttle-pass ./reed-beat ./braid-routing ./frame-lock ./strand-bundle ./edge-turn ./lacquer-cure; do
+            npm pack "$dir" --json --ignore-scripts --pack-destination "$out" >/dev/null
+          done
+          [[ $(find "$out" -maxdepth 1 -name '*.tgz' -type f | wc -l) == 9 ]]
+          (cd dist && zip -qr "$out/bamboo-weave-ui-$VERSION-browser.zip" .)
+          (cd "$out" && sha256sum -- *.tgz *.zip > SHA256SUMS && sha256sum --check SHA256SUMS)
+          echo "RELEASE_OUTPUT=$out" >> "$GITHUB_ENV"
+      - name: Publish or verify exact scoped versions using authenticated installs
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          registry=https://npm.pkg.github.com
+          for package in "$RELEASE_OUTPUT"/*.tgz; do
+            manifest=$(tar -xOf "$package" package/package.json)
+            name=$(jq -r .name <<<"$manifest")
+            actual=$(jq -r .version <<<"$manifest")
+            [[ "$name" == @brajesh31-dev/bamboo-weave-ui* && "$actual" == "$VERSION" ]]
+            spec="$name@$actual"
+            expected="sha512-$(openssl dgst -sha512 -binary "$package" | openssl base64 -A)"
+            result=$(mktemp)
+            errors=$(mktemp)
+            if ! npm view "$spec" dist.integrity --registry "$registry" >"$result" 2>"$errors"; then
+              grep -q E404 "$errors" || { cat "$errors" >&2; exit 1; }
+              npm publish "$package" --registry "$registry" --ignore-scripts
+              for pass in 1 2 3 4 5; do
+                if npm view "$spec" dist.integrity --registry "$registry" >"$result" && [[ -s "$result" ]]; then break; fi
+                sleep 4
+              done
+            fi
+            [[ "$(<"$result")" == "$expected" ]]
+            consumer=$(mktemp -d)
+            printf '{"private":true,"type":"module"}\n' >"$consumer/package.json"
+            npm --prefix "$consumer" install "$spec" --cache "$consumer/cache" --registry "$registry" --ignore-scripts --no-audit --no-fund
+            installed=$(jq -r --arg key "node_modules/$name" '.packages[$key].integrity' "$consumer/package-lock.json")
+            [[ "$installed" == "$expected" ]]
+            slug=${name#@brajesh31-dev/bamboo-weave-ui}
+            cp tools/registry-probe.mjs "$consumer/probe.mjs"
+            node "$consumer/probe.mjs" "$name" "$slug"
+          done
+      - name: Create immutable version and verify hosted assets
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          [[ "$EXPECTED_SHA" == "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')" ]]
+          for queue in issues pulls; do
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/$queue?state=open&per_page=100" | jq -e 'flatten|length==0'
+          done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$EXPECTED_SHA" >/dev/null
+          gh release create "$tag" --verify-tag --title "Bamboo Weave UI $tag" --generate-notes "$RELEASE_OUTPUT"/*.tgz "$RELEASE_OUTPUT"/*.zip "$RELEASE_OUTPUT/SHA256SUMS"
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" == "$EXPECTED_SHA" ]]
+          gh release view "$tag" --json isDraft,isPrerelease,assets | jq -e '.isDraft == false and .isPrerelease == false and (.assets|length) == 11'
+          hosted=$(mktemp -d)
+          gh release download "$tag" --dir "$hosted"
+          (cd "$hosted" && sha256sum --check SHA256SUMS)
