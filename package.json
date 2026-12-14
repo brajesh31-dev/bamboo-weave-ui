@@ -1,0 +1,53 @@
+{
+  "name": "@brajesh31-dev/bamboo-weave-ui",
+  "version": "1.0.0",
+  "description": "Eight browser-native instruments in an imagined weaving workshop: warp tension, shuttle passes, braid geometry and lacquered frames.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/bamboo-weave-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/bamboo-weave-ui/",
+  "exports": {
+    ".": "./bamboo-weave-ui.js",
+    "./warp-tension": "./warp-tension/warp-tension.js",
+    "./shuttle-pass": "./shuttle-pass/shuttle-pass.js",
+    "./reed-beat": "./reed-beat/reed-beat.js",
+    "./braid-routing": "./braid-routing/braid-routing.js",
+    "./frame-lock": "./frame-lock/frame-lock.js",
+    "./strand-bundle": "./strand-bundle/strand-bundle.js",
+    "./edge-turn": "./edge-turn/edge-turn.js",
+    "./lacquer-cure": "./lacquer-cure/lacquer-cure.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "bamboo-weave-ui.js",
+    "LICENSE",
+    "README.md",
+    "warp-tension/warp-tension.js",
+    "shuttle-pass/shuttle-pass.js",
+    "reed-beat/reed-beat.js",
+    "braid-routing/braid-routing.js",
+    "frame-lock/frame-lock.js",
+    "strand-bundle/strand-bundle.js",
+    "edge-turn/edge-turn.js",
+    "lacquer-cure/lacquer-cure.js"
+  ],
+  "scripts": {
+    "test": "node --test tests/contracts.test.mjs",
+    "build": "node tools/build.mjs",
+    "test:packages": "node tools/verify-packages.mjs",
+    "test:browser": "node tools/browser-test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
