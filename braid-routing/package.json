@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/bamboo-weave-ui-braid-routing",
+  "version": "1.0.0",
+  "description": "Choose one of three actual over-under patterns and inspect which strand takes the upper route.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/bamboo-weave-ui.git",
+    "directory": "braid-routing"
+  },
+  "homepage": "https://brajesh31-dev.github.io/bamboo-weave-ui/braid-routing/",
+  "exports": {
+    ".": "./braid-routing.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "braid-routing.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
