@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 484" role="img" aria-labelledby="t d">
+  <title id="t">Bamboo Weave UI</title><desc id="d">An original loom study: brass-bound worn green frame, tenon wedge, running woven paths and bamboo shuttle on a dark leaf-green graphic.</desc>
+  <defs>
+    <linearGradient id="b" x2=".85" y2="1"><stop stop-color="#577c60"/><stop offset=".41" stop-color="#355c4d"/><stop offset="1" stop-color="#1b322d"/></linearGradient>
+    <linearGradient id="frame" x2=".87" y2=".95"><stop stop-color="#cad096"/><stop offset=".18" stop-color="#8d9e71"/><stop offset=".52" stop-color="#567d59"/><stop offset=".73" stop-color="#385e4d"/><stop offset="1" stop-color="#2e5144"/></linearGradient>
+    <linearGradient id="shuttle" x2=".58" y2="1"><stop stop-color="#f2d791"/><stop offset=".4" stop-color="#c39c64"/><stop offset=".74" stop-color="#886e48"/><stop offset="1" stop-color="#67573f"/></linearGradient>
+    <linearGradient id="rope" x2="1" y2=".31"><stop stop-color="#dac48a"/><stop offset=".45" stop-color="#e4cd9b"/><stop offset=".65" stop-color="#a9b87d"/><stop offset="1" stop-color="#d0be8d"/></linearGradient>
+    <pattern id="warp" width="18" height="19" patternUnits="userSpaceOnUse">
+      <path d="M0 4h18M0 13h18" stroke="#dfc590" stroke-width="2.8" opacity=".74"/>
+      <path d="M4 2v8m0 5v4m10-19v5m0 4v9" stroke="#739378" stroke-width="3.6"/>
+      <path d="M6 2v9m10-1v8" stroke="#abb18c" stroke-width=".75"/>
+    </pattern>
+    <pattern id="ticks" width="12" height="11" patternUnits="userSpaceOnUse"><path d="M0 11 12 0m-2 11 2-2" fill="none" stroke="#bdc2a5" stroke-width=".65" opacity=".19"/></pattern>
+    <radialGradient id="shadow"><stop stop-color="#131f23" stop-opacity=".88"/><stop offset="1" stop-color="#122629" stop-opacity="0"/></radialGradient>
+    <clipPath id="field"><rect x="604" y="103" width="437" height="272" rx="21"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="1138" height="482" rx="29" fill="url(#b)" stroke="#b0b38c" stroke-width="2"/>
+  <rect x="17" y="17" width="1106" height="450" rx="19" fill="url(#ticks)" stroke="#d0c698" stroke-opacity=".32"/>
+  <path d="M49 79V48h49m994 31V48h-49M49 405v31h49m994-31v31h-49" fill="none" stroke="#e4ca94" stroke-width="1.4"/>
+  <g font-family="system-ui,sans-serif" fill="#ebd8ab">
+    <text x="82" y="113" font-size="15" letter-spacing="4.5">THE WEAVING WORKSHOP / BW 01–08</text>
+    <text x="84" y="341" font-size="22" fill="#dfebcd">Tension moves through the frame.</text>
+    <text x="84" y="372" font-size="22" fill="#dfebcd">The new weave stays.</text>
+    <text x="84" y="420" font-size="13" letter-spacing="2.2">8 INDEPENDENT BROWSER CONTROLS</text>
+  </g>
+  <g font-family="Georgia,'Times New Roman',serif" fill="#f5e9cb"><text x="77" y="216" font-size="87" letter-spacing="-4">Bamboo</text><text x="77" y="291" font-size="84" letter-spacing="-4">Weave UI</text></g>
+  <ellipse cx="844" cy="321" rx="276" ry="115" fill="url(#shadow)"/>
+  <g transform="rotate(-7 817 242)">
+    <rect x="583" y="86" width="474" height="309" rx="30" fill="url(#frame)" stroke="#dcbd86" stroke-width="2.1"/>
+    <rect x="590" y="93" width="460" height="294" rx="24" fill="none" stroke="#d9cd9f" stroke-opacity=".64"/>
+    <rect x="601" y="101" width="442" height="276" rx="23" fill="#26433d" stroke="#b1b78e" stroke-width="1.7"/>
+    <g clip-path="url(#field)">
+      <path d="M608 107h432v139c-137 22-287 67-432 54z" fill="url(#warp)"/>
+      <path d="M610 220Q816 290 1040 215m-430 14q211 63 430-6m-430 15q217 60 430-6m-430 15q217 55 430-6m-430 15q217 48 430-6m-430 15q217 44 430-6m-430 15q217 40 430-6m-430 15q217 37 430-6m-430 15q217 28 430-6m-430 15q217 23 430-6m-430 15q217 19 430-6m-430 15q217 13 430-6" stroke="url(#rope)" fill="none" stroke-width="2.3"/>
+      <path d="M626 119v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248m24-248v248" stroke="#789879" stroke-width="1.1" opacity=".55"/>
+    </g>
+    <g transform="rotate(-9 809 279)">
+      <ellipse cx="809" cy="298" rx="119" ry="23" fill="url(#shadow)"/>
+      <path d="M693 278 731 252l155-4 43 25-40 28-155 3Z" fill="url(#shuttle)" stroke="#f4d499" stroke-width="1.5"/>
+      <path d="m735 258 151-4 28 16m-205 9 30 17 150-3" fill="none" stroke="#f6e1ab" stroke-opacity=".76"/>
+      <rect x="754" y="262" width="114" height="30" rx="12" fill="#35493a" stroke="#e0c78d"/>
+      <path d="m764 271 96-1m-96 5 96-1m-96 5 96-1m-96 5 96-1" stroke="#ddd192" stroke-width="1.6"/>
+    </g>
+    <path d="M596 142v-37h31m405 37v-37h-31m-405 235v30h31m405-30v30h-31" stroke="#efdb9e" stroke-width="1.15" fill="none" opacity=".76"/>
+    <path d="M570 207 670 223l-3 22-100 13Z" fill="url(#shuttle)" stroke="#e9d09a" stroke-width="1.4"/>
+    <path d="M576 212 664 228m-89 24 87-12" stroke="#f5ddac" opacity=".55"/>
+  </g>
+</svg>
