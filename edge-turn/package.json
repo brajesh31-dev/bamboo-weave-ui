@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/bamboo-weave-ui-edge-turn",
+  "version": "1.0.0",
+  "description": "Rotate an asymmetrically bound weaving specimen by quarter turns, revealing the orientation of its finishing edge.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/bamboo-weave-ui.git",
+    "directory": "edge-turn"
+  },
+  "homepage": "https://brajesh31-dev.github.io/bamboo-weave-ui/edge-turn/",
+  "exports": {
+    ".": "./edge-turn.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "edge-turn.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
