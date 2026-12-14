@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /warp-tension
+      - /shuttle-pass
+      - /reed-beat
+      - /braid-routing
+      - /frame-lock
+      - /strand-bundle
+      - /edge-turn
+      - /lacquer-cure
+    schedule:
+      interval: weekly
