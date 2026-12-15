@@ -72,6 +72,18 @@ try{
         if(process.env.BAMBOO_QA)frames.push({slug,images:[before,middle,final]});
       }
     }
+    assert.equal((await page.goto(origin+'/examples/vanilla-js/')).status(),200);
+    const form=page.locator('#weave-specimen');
+    const layer=()=>form.evaluate(f=>new FormData(f).get('layers'));
+    const binding=page.getByRole('checkbox',{name:'Dark binding'});
+    await binding.waitFor();
+    assert.equal(await layer(),'3');
+    if(setting.hasTouch) await binding.tap(); else await binding.press('Space');
+    await page.waitForFunction(()=>document.querySelector('#host-selection').textContent.includes('mask: 7'));
+    assert.equal(await layer(),'7');
+    if(setting.hasTouch) await binding.tap(); else await binding.press('Space');
+    assert.equal(await layer(),'3');
+    assert.deepEqual(await page.evaluate(ts=>ts.filter(t=>customElements.get(t)),tags),['bamboo-weave-strand-bundle']);
     assert.deepEqual(errors,[]);
     console.log('Browser passed gallery and 8 isolated routes at '+setting.width+' px ('+setting.reducedMotion+'), native controls, events, Canvas responses and reduced-motion parity');
     await page.close();
