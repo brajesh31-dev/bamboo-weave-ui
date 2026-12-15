@@ -1,0 +1,22 @@
+name: Instrument or package bug
+description: Report an incorrect value, broken demo, or failed install.
+title: "[Bug]: "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Instrument and exact version or URL
+      description: Name the direct demo, gallery, standalone package, workspace, or umbrella entry.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps, expected result, and actual result
+      description: Include the visible result, event, or package error with secrets removed.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device or Node/npm version
