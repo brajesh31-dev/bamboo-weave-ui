@@ -25,3 +25,16 @@ test('gallery imports and links every standalone control',()=>{
     assert.equal(pkg.exports['./'+slug],'./'+slug+'/'+slug+'.js');
   }
 });
+
+test('public custom-element metadata follows all standalone definitions',()=>{
+  const manifest=JSON.parse(read('custom-elements.json'));
+  assert.equal(manifest.modules.length,slugs.length);
+  for(const [i,slug] of slugs.entries()){
+    const m=manifest.modules[i], target=slug+'/'+slug+'.js', tag='bamboo-weave-'+slug;
+    assert.equal(m.path,target);
+    assert.equal(m.declarations[0].tagName,tag);
+    assert.equal(m.exports[0].declaration.module,target);
+    assert(read(target).includes(tag));
+    assert(read(target).includes('bamboo-weave-change'));
+  }
+});
