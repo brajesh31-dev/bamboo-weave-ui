@@ -12,3 +12,10 @@ Eight browser-native instruments in an imagined weaving workshop: warp tension, 
 - [Lacquer Cure](lacquer-cure/README.md): Move a modeled surface from wet to set; sheen shrinks and the plaited ridges stay visible.
 - [API](docs/API.md)
 - [Documentation](docs/README.md)
+- [Quickstart](QUICKSTART.md)
+- [Install](INSTALL.md)
+- [Design and material](docs/DESIGN_SYSTEM.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Verification](docs/VERIFICATION.md)
+- [Runnable browser example](examples/vanilla-js/)
+- [Project checklist](docs/PROJECT-CHECKLIST.md)
