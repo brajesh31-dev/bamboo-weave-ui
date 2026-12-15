@@ -18,6 +18,7 @@ Tighten the warp and let the reeds catch up to the jaws. Drive the shuttle and w
 - [Use a weave selection in a form](#use-a-weave-selection-in-a-form)
 - [Distribution](#distribution)
 - [Development and verification](#development-and-verification)
+- [Project handbook](#project-handbook)
 
 ## Collection
 
@@ -35,6 +36,16 @@ Tighten the warp and let the reeds catch up to the jaws. Drive the shuttle and w
 ## Choreography study
 
 ![Chromium states of tightening reeds, shuttle travel and wedge engagement](docs/visuals/contact-study.png)
+
+```mermaid
+flowchart LR
+    U["Native input"] --> S["Accept value and dispatch the event"]
+    S --> O["Accessible readout"]
+    S --> M["Layered Canvas response"]
+    M --> D{"Reduced motion?"}
+    D -->|Yes| R["Show settled material"]
+    D -->|No| L["Lead, contact and settle"]
+```
 
 In Warp Tension, the anchors lead and the geometry follows. In Shuttle Pass, the carrier moves first and the newly woven row stays. Frame Lock adds a contact accent and brief recoil before its settled geometry. The motion is illustrative, not an accurate historical workshop simulation or an external confirmation. See [material notes and sources](docs/MATERIALS.md).
 
@@ -107,5 +118,16 @@ npm run test:browser
 ~~~
 
 The browser test uses Chromium and the built Pages routes. Set `CHROME_PATH` if necessary. For keyboard and reduced-motion support see [ACCESSIBILITY](ACCESSIBILITY.md). The [API](docs/API.md) documents initial values, user events and integration limits. Read [RELEASE](RELEASE.md) before publishing.
+
+## Project handbook
+
+| Start with | Then use |
+| --- | --- |
+| [Quickstart](QUICKSTART.md) and [installation](INSTALL.md) | [Working form example](https://brajesh31-dev.github.io/bamboo-weave-ui/examples/vanilla-js/) and [API](docs/API.md) |
+| [Design and motion](docs/DESIGN_SYSTEM.md) and [architecture](docs/README.md) | [Original material context](docs/MATERIALS.md) and [performance](docs/PERFORMANCE.md) |
+| [Accessibility](ACCESSIBILITY.md) and [compatibility](COMPATIBILITY.md) | [What the checks prove](docs/VERIFICATION.md) and [project checklist](docs/PROJECT-CHECKLIST.md) |
+| [Support](SUPPORT.md), [security](SECURITY.md), and [privacy](PRIVACY.md) | [Limitations](DISCLAIMER.md) and [security boundaries](docs/SECURITY-BOUNDARIES.md) |
+| [Contributing](CONTRIBUTING.md) and [conduct](CODE_OF_CONDUCT.md) | [Maintainers](MAINTAINERS.md), [governance](GOVERNANCE.md), and [roadmap](ROADMAP.md) |
+| [Pages deployment](docs/DEPLOYMENT.md) and [releases](RELEASE.md) | [Changelog](CHANGELOG.md), [credits](CREDITS.md), and [citation](CITATION.cff) |
 
 Original code and procedural artwork © 2026 [Brajesh Kumar](https://github.com/brajesh31-dev), [MIT](LICENSE). Museum sources are linked for design context only; collection images and inscriptions are not used.
