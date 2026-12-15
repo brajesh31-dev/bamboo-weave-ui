@@ -1,0 +1,18 @@
+name: Accessibility or focus issue
+description: Report keyboard, touch, label, focus, or reduced-motion problems.
+title: "[Accessibility]: "
+body:
+  - type: input
+    id: route
+    attributes:
+      label: Instrument, route, version and environment
+      description: Include keyboard or touch, viewport and the motion preference.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Starting focus, input sequence, expected and observed result
+      description: Describe the visible value, control state or announcement. Do not disclose personal health information.
+    validations:
+      required: true
