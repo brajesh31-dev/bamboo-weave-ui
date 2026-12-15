@@ -1,0 +1,17 @@
+name: Documentation or install example
+description: Flag incomplete documentation, a stale release statement, or a misleading example.
+title: "[Docs]: "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Guide, section, and version
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What was unclear or incorrect?
+      description: Include the command, route or public property you tried and the nonsecret result.
+    validations:
+      required: true
