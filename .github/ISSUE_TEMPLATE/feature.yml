@@ -1,0 +1,16 @@
+name: Feature or integration proposal
+description: Describe a distinct useful task before proposing a new instrument or capability.
+title: "[Proposal]: "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Task and current limitation
+      description: Explain who needs it and why the existing controls are not enough.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Proposed state, input and verification
+      description: Separate the actual value or event from the visual motion. Include keyboard and reduced-motion expectations.
