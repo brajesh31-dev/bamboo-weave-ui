@@ -19,7 +19,8 @@ jobs:
           node-version: 24.14.0
           package-manager-cache: false
       - run: npm ci --ignore-scripts
-      - run: npm test
+      - run: npm test && node scripts/check-docs.mjs
+      - run: npm audit --audit-level=high
       - run: npm run test:packages
       - run: npm run build
       - run: CHROME_PATH="$(command -v google-chrome || command -v chromium)" npm run test:browser
