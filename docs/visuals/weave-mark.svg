@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+<title id="title">Bamboo Weave plait mark</title>
+<rect x="2" y="2" width="92" height="92" rx="19" fill="#24372f" stroke="#a38c62" stroke-width="2"/>
+<path d="M22 23v50m26-50v50m26-50v50" stroke="#716848" stroke-width="12" stroke-linecap="round"/>
+<path d="M18 28h60M18 48h60M18 68h60" stroke="#c3a670" stroke-width="9" stroke-linecap="round"/>
+<path d="M22 23v13m26 5v14m26 6v12" stroke="#e9ce9b" stroke-width="12" stroke-linecap="round"/>
+<path d="M34 27h11m11 20h9M33 67h12" stroke="#ffebc4" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+</svg>
