@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "docs/API.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "warp-tension/warp-tension.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BambooWeaveWarpTension",
+          "tagName": "bamboo-weave-warp-tension",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public instrument state. See docs/API.md for its accepted shape and aliases."
+            }
+          ],
+          "events": [
+            {
+              "name": "bamboo-weave-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling, composed snapshot from an effective user state change."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "bamboo-weave-warp-tension",
+          "declaration": {
+            "name": "BambooWeaveWarpTension",
+            "module": "warp-tension/warp-tension.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "shuttle-pass/shuttle-pass.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BambooWeaveShuttlePass",
+          "tagName": "bamboo-weave-shuttle-pass",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public instrument state. See docs/API.md for its accepted shape and aliases."
+            }
+          ],
+          "events": [
+            {
+              "name": "bamboo-weave-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling, composed snapshot from an effective user state change."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "bamboo-weave-shuttle-pass",
+          "declaration": {
+            "name": "BambooWeaveShuttlePass",
+            "module": "shuttle-pass/shuttle-pass.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "reed-beat/reed-beat.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BambooWeaveReedBeat",
+          "tagName": "bamboo-weave-reed-beat",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public instrument state. See docs/API.md for its accepted shape and aliases."
+            }
+          ],
+          "events": [
+            {
+              "name": "bamboo-weave-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling, composed snapshot from an effective user state change."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "bamboo-weave-reed-beat",
+          "declaration": {
+            "name": "BambooWeaveReedBeat",
+            "module": "reed-beat/reed-beat.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "braid-routing/braid-routing.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BambooWeaveBraidRouting",
+          "tagName": "bamboo-weave-braid-routing",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public instrument state. See docs/API.md for its accepted shape and aliases."
+            }
+          ],
+          "events": [
+            {
+              "name": "bamboo-weave-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling, composed snapshot from an effective user state change."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "bamboo-weave-braid-routing",
+          "declaration": {
+            "name": "BambooWeaveBraidRouting",
+            "module": "braid-routing/braid-routing.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "frame-lock/frame-lock.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BambooWeaveFrameLock",
+          "tagName": "bamboo-weave-frame-lock",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public instrument state. See docs/API.md for its accepted shape and aliases."
+            }
+          ],
+          "events": [
+            {
+              "name": "bamboo-weave-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling, composed snapshot from an effective user state change."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "bamboo-weave-frame-lock",
+          "declaration": {
+            "name": "BambooWeaveFrameLock",
+            "module": "frame-lock/frame-lock.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "strand-bundle/strand-bundle.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BambooWeaveStrandBundle",
+          "tagName": "bamboo-weave-strand-bundle",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public instrument state. See docs/API.md for its accepted shape and aliases."
+            }
+          ],
+          "events": [
+            {
+              "name": "bamboo-weave-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling, composed snapshot from an effective user state change."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "bamboo-weave-strand-bundle",
+          "declaration": {
+            "name": "BambooWeaveStrandBundle",
+            "module": "strand-bundle/strand-bundle.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "edge-turn/edge-turn.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BambooWeaveEdgeTurn",
+          "tagName": "bamboo-weave-edge-turn",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public instrument state. See docs/API.md for its accepted shape and aliases."
+            }
+          ],
+          "events": [
+            {
+              "name": "bamboo-weave-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling, composed snapshot from an effective user state change."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "bamboo-weave-edge-turn",
+          "declaration": {
+            "name": "BambooWeaveEdgeTurn",
+            "module": "edge-turn/edge-turn.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lacquer-cure/lacquer-cure.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BambooWeaveLacquerCure",
+          "tagName": "bamboo-weave-lacquer-cure",
+          "customElement": true,
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "description": "Public instrument state. See docs/API.md for its accepted shape and aliases."
+            }
+          ],
+          "events": [
+            {
+              "name": "bamboo-weave-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Bubbling, composed snapshot from an effective user state change."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "bamboo-weave-lacquer-cure",
+          "declaration": {
+            "name": "BambooWeaveLacquerCure",
+            "module": "lacquer-cure/lacquer-cure.js"
+          }
+        }
+      ]
+    }
+  ]
+}
