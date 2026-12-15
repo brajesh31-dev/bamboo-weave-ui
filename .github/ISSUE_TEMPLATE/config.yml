@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Check support and installation
+    url: https://github.com/brajesh31-dev/bamboo-weave-ui/blob/main/SUPPORT.md
+    about: Start with the gallery, direct demo, or exact package path.
+  - name: Report a vulnerability privately
+    url: https://github.com/brajesh31-dev/bamboo-weave-ui/security/advisories/new
+    about: Do not put sensitive evidence or credentials in a public issue.
