@@ -6,7 +6,7 @@ Use the tested local entry points before judging a screenshot or a package. CI u
 | --- | --- |
 | `npm test` | Root layout, aliases, manifest exports, and component registration contracts |
 | `npm run test:packages` | Umbrella and eight separate packages install offline and register the intended elements |
-| `npm run build` and `npm run test:browser` | Gallery and all direct routes, state progression, 1024/390-style fixture differences, motion frames and settled state, touch, keyboard, and the host example |
+| `npm run build` and `npm run test:browser` | Gallery and all direct routes, state progression, desktop and 390 px viewport behavior, motion frames and settled state, touch, keyboard, and the host example |
 | `node scripts/check-docs.mjs` | Internal Markdown targets and heading anchors resolve |
 | npm audit, CodeQL, secret and malware checks | Exact dependency and security workflow results, reviewed separately from native alerts |
 | Pages build, deployed routes and version.json | Current live output matches the intended main commit |
