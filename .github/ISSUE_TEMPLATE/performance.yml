@@ -1,0 +1,21 @@
+name: Motion or performance problem
+description: Report a staged motion hitch, slow startup or unexpected work at rest.
+title: "[Performance]: "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Instrument, browser, device, version and motion preference
+    validations:
+      required: true
+  - type: textarea
+    id: stages
+    attributes:
+      label: Repeatable sequence and the stage that behaved differently
+      description: Note whether the problem is at startup, during a lead/contact/settled stage, or after the interaction has finished.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Comparison with a standalone route or reduced motion
