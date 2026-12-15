@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strand Bundle form example · Bamboo Weave UI</title>
+<style>
+  body { background:#24302c; color:#f5ecd4; font:16px/1.6 system-ui,sans-serif; margin:2rem auto; max-width:46rem; padding:0 1rem; }
+  a { color:#ffdf9e; }
+  output { display:block; margin:1rem 0; padding:.75rem; border:1px solid #c0a56d; border-radius:.5rem; }
+</style>
+<main>
+  <p><a href="../../">Return to the live collection</a></p>
+  <h1>Strand Bundle with an ordinary form</h1>
+  <p>The selected layers are mirrored into a hidden, named input. The page doesn't send anything.</p>
+  <form id="weave-specimen">
+    <bamboo-weave-strand-bundle></bamboo-weave-strand-bundle>
+    <input name="layers" type="hidden">
+    <output id="host-selection"></output>
+  </form>
+</main>
+<script type="module">
+  import '../../strand-bundle/strand-bundle.js';
+  const form = document.querySelector('#weave-specimen');
+  const bundle = form.querySelector('bamboo-weave-strand-bundle');
+  function synchronize(layers) {
+    form.elements.layers.value = String(layers);
+    document.querySelector('#host-selection').textContent = 'Selected layer mask: ' + layers;
+  }
+  synchronize(bundle.value);
+  bundle.addEventListener('bamboo-weave-change', ({ detail }) => synchronize(detail.layers));
+</script>
+</html>
